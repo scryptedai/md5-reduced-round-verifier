@@ -27,7 +27,7 @@ python3 verify.py check 31 3b1320f10030b72ada601bc65a694c7c \
   e70a60a52513f18c914ed6519aa50c4f721576989b5059d74fd6b3abba656981bf4a2956fd8b31a0546ffdff5ea7b11d49b7f7976bc7da0056e0311201cb0141
 ```
 
-`match=1` means the *n*-step compression of that block equals the digest. `examples/standard-iv.txt` lists published blocks at 29, 30, and 31 steps.
+`match=1` means the *n*-step compression of that block equals the digest. `examples/standard-iv.txt` lists published blocks at 29, 30, and 31 steps. `examples/proof100.txt` lists 100 random digests and the 31-step block for each.
 
 ```bash
 python3 -m unittest tests/test_verify.py

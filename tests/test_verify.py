@@ -6,7 +6,7 @@ from md5_reduced import compress_hex, md5_rfc
 from verify import main
 
 ROOT = pathlib.Path(__file__).resolve().parents[1]
-PROOFS = ROOT / "examples" / "standard-iv.txt"
+PROOFS = sorted((ROOT / "examples").glob("*.txt"))
 
 
 class SelfTest(unittest.TestCase):
@@ -21,13 +21,14 @@ class SelfTest(unittest.TestCase):
 class Proofs(unittest.TestCase):
     def test_published_blocks(self) -> None:
         rows = []
-        for line in PROOFS.read_text().splitlines():
-            line = line.strip()
-            if not line or line.startswith("#"):
-                continue
-            steps, digest, block = line.split()
-            rows.append((int(steps), digest, block))
-        self.assertGreaterEqual(len(rows), 6)
+        for path in PROOFS:
+            for line in path.read_text().splitlines():
+                line = line.strip()
+                if not line or line.startswith("#"):
+                    continue
+                steps, digest, block = line.split()
+                rows.append((int(steps), digest, block))
+        self.assertGreaterEqual(len(rows), 100)
         for steps, digest, block in rows:
             self.assertEqual(compress_hex(block, steps), digest)
             self.assertEqual(main(["check", str(steps), digest, block]), 0)
